@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model App {
+  id          String       @id @default(cuid())
+  name        String       @unique
+  repo        String
+  branch      String       @default("main")
+  helmChart   String
+  namespace   String       @default("default")
+  deployments Deployment[]
+  createdAt   DateTime     @default(now())
+}
+
+model Deployment {
+  id           String       @id @default(cuid())
+  app          App          @relation(fields: [appId], references: [id])
+  appId        String
+  commitSha    String
+  commitMsg    String?
+  commitAuthor String?
+  status       DeployStatus @default(PENDING)
+  logs         String?
+  duration     Int?
+  rolledBackTo String?
+  createdAt    DateTime     @default(now())
+}
+
+enum DeployStatus {
+  PENDING
+  RUNNING
+  DEPLOYED
+  FAILED
+  ROLLED_BACK
+}
