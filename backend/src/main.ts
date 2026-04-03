@@ -7,4 +7,4 @@ async function bootstrap() {
   await app.listen(process.env.PORT || 3100);
   console.log(`HelmDeck backend running on port ${process.env.PORT || 3100}`);
 }
-bootstrap();
+void bootstrap();

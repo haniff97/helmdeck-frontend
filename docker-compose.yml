@@ -15,6 +15,14 @@ services:
         limits:
           memory: 200m
 
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 50m
+
   backend:
     build: ./backend
     restart: unless-stopped
@@ -23,6 +31,13 @@ services:
     env_file:
       - ./backend/.env
     volumes:
-      - ~/.kube:/root/.kube:ro
+      - /mnt/nvme/data/helmdeck/k3s-docker.yaml:/root/.kube/config:ro
     depends_on:
       - postgres
+      - redis
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "3101:80"

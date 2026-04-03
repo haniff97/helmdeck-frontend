@@ -23,10 +23,15 @@ let NotifyService = NotifyService_1 = class NotifyService {
             return;
         }
         try {
-            await axios_1.default.post(`https://api.telegram.org/bot${token}/sendMessage`, { chat_id: chatId, text: message, parse_mode: 'Markdown' });
+            await axios_1.default.post(`https://api.telegram.org/bot${token}/sendMessage`, {
+                chat_id: chatId,
+                text: message,
+                parse_mode: 'Markdown',
+            });
         }
         catch (err) {
-            this.logger.error(`Telegram failed: ${err.message}`);
+            const message = err instanceof Error ? err.message : String(err);
+            this.logger.error(`Telegram failed: ${message}`);
         }
     }
 };

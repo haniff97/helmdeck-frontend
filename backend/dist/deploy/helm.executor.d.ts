@@ -4,6 +4,8 @@ export declare class HelmExecutor {
         release: string;
         chart: string;
         namespace: string;
+        repo: string;
+        commitSha: string;
         set?: Record<string, string>;
     }): Promise<{
         stdout: string;

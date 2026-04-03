@@ -3,6 +3,7 @@ import { HelmExecutor } from './helm.executor';
 import { PrismaService } from '../prisma/prisma.service';
 import { NotifyService } from '../notify/notify.service';
 import { DeployGateway } from '../gateway/deploy.gateway';
+import { AppConfig } from '../types';
 export declare class DeployProcessor {
     private helm;
     private prisma;
@@ -12,7 +13,7 @@ export declare class DeployProcessor {
     constructor(helm: HelmExecutor, prisma: PrismaService, notify: NotifyService, gateway: DeployGateway);
     handleDeploy(job: Job<{
         deploymentId: string;
-        app: any;
+        app: AppConfig;
         commitSha: string;
     }>): Promise<void>;
 }

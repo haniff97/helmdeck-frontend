@@ -13,6 +13,7 @@ model App {
   repo        String
   branch      String       @default("main")
   helmChart   String
+  imageRepo   String?
   namespace   String       @default("default")
   deployments Deployment[]
   createdAt   DateTime     @default(now())

@@ -13,12 +13,14 @@ export class NotifyService {
       return;
     }
     try {
-      await axios.post(
-        `https://api.telegram.org/bot${token}/sendMessage`,
-        { chat_id: chatId, text: message, parse_mode: 'Markdown' },
-      );
-    } catch (err) {
-      this.logger.error(`Telegram failed: ${err.message}`);
+      await axios.post(`https://api.telegram.org/bot${token}/sendMessage`, {
+        chat_id: chatId,
+        text: message,
+        parse_mode: 'Markdown',
+      });
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : String(err);
+      this.logger.error(`Telegram failed: ${message}`);
     }
   }
 }

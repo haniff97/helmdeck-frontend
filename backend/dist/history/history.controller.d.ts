@@ -5,16 +5,16 @@ export declare class HistoryController {
     findAll(): import(".prisma/client").Prisma.PrismaPromise<({
         app: {
             id: string;
+            createdAt: Date;
             name: string;
             repo: string;
             branch: string;
             helmChart: string;
+            imageRepo: string | null;
             namespace: string;
-            createdAt: Date;
         };
     } & {
         id: string;
-        createdAt: Date;
         commitSha: string;
         commitMsg: string | null;
         commitAuthor: string | null;
@@ -22,21 +22,22 @@ export declare class HistoryController {
         logs: string | null;
         duration: number | null;
         rolledBackTo: string | null;
+        createdAt: Date;
         appId: string;
     })[]>;
     findOne(id: string): import(".prisma/client").Prisma.Prisma__DeploymentClient<({
         app: {
             id: string;
+            createdAt: Date;
             name: string;
             repo: string;
             branch: string;
             helmChart: string;
+            imageRepo: string | null;
             namespace: string;
-            createdAt: Date;
         };
     } & {
         id: string;
-        createdAt: Date;
         commitSha: string;
         commitMsg: string | null;
         commitAuthor: string | null;
@@ -44,6 +45,7 @@ export declare class HistoryController {
         logs: string | null;
         duration: number | null;
         rolledBackTo: string | null;
+        createdAt: Date;
         appId: string;
     }) | null, null, import("@prisma/client/runtime/library").DefaultArgs>;
 }

@@ -5,7 +5,6 @@ export declare class AppsController {
     findAll(): import(".prisma/client").Prisma.PrismaPromise<({
         deployments: {
             id: string;
-            createdAt: Date;
             commitSha: string;
             commitMsg: string | null;
             commitAuthor: string | null;
@@ -13,30 +12,34 @@ export declare class AppsController {
             logs: string | null;
             duration: number | null;
             rolledBackTo: string | null;
+            createdAt: Date;
             appId: string;
         }[];
     } & {
         id: string;
+        createdAt: Date;
         name: string;
         repo: string;
         branch: string;
         helmChart: string;
+        imageRepo: string | null;
         namespace: string;
-        createdAt: Date;
     })[]>;
     create(body: {
         name: string;
         repo: string;
         branch?: string;
         helmChart: string;
+        imageRepo?: string;
         namespace?: string;
     }): import(".prisma/client").Prisma.Prisma__AppClient<{
         id: string;
+        createdAt: Date;
         name: string;
         repo: string;
         branch: string;
         helmChart: string;
+        imageRepo: string | null;
         namespace: string;
-        createdAt: Date;
     }, never, import("@prisma/client/runtime/library").DefaultArgs>;
 }

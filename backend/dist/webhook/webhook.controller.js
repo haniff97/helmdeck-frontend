@@ -16,6 +16,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.WebhookController = void 0;
 const common_1 = require("@nestjs/common");
 const webhook_service_1 = require("./webhook.service");
+const types_1 = require("../types");
 let WebhookController = WebhookController_1 = class WebhookController {
     webhookService;
     logger = new common_1.Logger(WebhookController_1.name);
@@ -41,7 +42,7 @@ __decorate([
     __param(1, (0, common_1.Headers)('x-github-event')),
     __param(2, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, String, Object]),
+    __metadata("design:paramtypes", [String, String, types_1.GitHubWebhookPayload]),
     __metadata("design:returntype", Promise)
 ], WebhookController.prototype, "handleGithub", null);
 exports.WebhookController = WebhookController = WebhookController_1 = __decorate([

@@ -15,13 +15,17 @@ export class AppsController {
   }
 
   @Post()
-  create(@Body() body: {
-    name: string;
-    repo: string;
-    branch?: string;
-    helmChart: string;
-    namespace?: string;
-  }) {
+  create(
+    @Body()
+    body: {
+      name: string;
+      repo: string;
+      branch?: string;
+      helmChart: string;
+      imageRepo?: string;
+      namespace?: string;
+    },
+  ) {
     return this.prisma.app.create({ data: body });
   }
 }

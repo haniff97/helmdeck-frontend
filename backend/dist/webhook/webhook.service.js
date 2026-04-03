@@ -30,8 +30,7 @@ let WebhookService = WebhookService_1 = class WebhookService {
         const secret = process.env.GITHUB_WEBHOOK_SECRET;
         if (!secret || !signature)
             return false;
-        const expected = 'sha256=' +
-            (0, crypto_1.createHmac)('sha256', secret).update(payload).digest('hex');
+        const expected = 'sha256=' + (0, crypto_1.createHmac)('sha256', secret).update(payload).digest('hex');
         try {
             return (0, crypto_1.timingSafeEqual)(Buffer.from(signature), Buffer.from(expected));
         }
@@ -45,7 +44,11 @@ let WebhookService = WebhookService_1 = class WebhookService {
         const commitSha = payload.after;
         const commitMsg = payload.head_commit?.message;
         const commitAuthor = payload.head_commit?.author?.name;
-        this.logger.log(`Push: ${repo}@${branch} — ${commitSha?.slice(0, 7)}`);
+        if (!repo || !branch || !commitSha) {
+            this.logger.warn(`Invalid push payload from GitHub: ${repo}@${branch}`);
+            return { skipped: true, reason: 'Invalid payload' };
+        }
+        this.logger.log(`Push: ${repo}@${branch} — ${commitSha.slice(0, 7)}`);
         const app = await this.prisma.app.findFirst({
             where: { repo, branch },
         });
@@ -54,7 +57,13 @@ let WebhookService = WebhookService_1 = class WebhookService {
             return { skipped: true, reason: 'No app registered' };
         }
         const deployment = await this.prisma.deployment.create({
-            data: { appId: app.id, commitSha, commitMsg, commitAuthor, status: 'PENDING' },
+            data: {
+                appId: app.id,
+                commitSha,
+                commitMsg,
+                commitAuthor,
+                status: 'PENDING',
+            },
         });
         await this.deployQueue.add('run', {
             deploymentId: deployment.id,
