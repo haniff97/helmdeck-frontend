@@ -22,39 +22,26 @@ export class HelmExecutor {
   }): Promise<{ stdout: string; duration: number }> {
     const start = Date.now();
 
-    // clone repo to temp dir
     const tmpDir = await mkdtemp(join(tmpdir(), 'helmdeck-'));
     this.logger.log(`Cloning ${opts.repo} into ${tmpDir}`);
 
     try {
-      await shell(
-        `git clone --depth 1 https://github.com/${opts.repo}.git ${tmpDir}`,
-      );
+      await shell(`git clone --depth 1 https://github.com/${opts.repo}.git ${tmpDir}`);
 
       const chartPath = join(tmpDir, opts.chart);
       const args = [
-        'upgrade',
-        '--install',
-        opts.release,
-        chartPath,
-        '--namespace',
-        opts.namespace,
+        'upgrade', '--install', opts.release, chartPath,
+        '--namespace', opts.namespace,
         '--create-namespace',
         '--atomic',
-        '--timeout',
-        '3m',
+        '--timeout', '10m',
         '--wait',
       ];
-
-      if (opts.set) {
-        for (const [k, v] of Object.entries(opts.set)) {
-          args.push('--set', `${k}=${v}`);
-        }
-      }
 
       this.logger.log(`helm ${args.join(' ')}`);
       const { stdout } = await exec('helm', args);
       return { stdout, duration: Date.now() - start };
+
     } finally {
       await rm(tmpDir, { recursive: true, force: true });
     }
@@ -62,11 +49,7 @@ export class HelmExecutor {
 
   async rollback(release: string, namespace: string): Promise<string> {
     const { stdout } = await exec('helm', [
-      'rollback',
-      release,
-      '--namespace',
-      namespace,
-      '--wait',
+      'rollback', release, '--namespace', namespace, '--wait',
     ]);
     return stdout;
   }
